@@ -5,16 +5,20 @@
 
 ## German-English
 
-| Corpus 	| Sentences 	| PreTokenised 	| CorefMentions 	|
-|--------	|----------:	|:------------:	|--------------:	|
-| Europarl     	|  1.952.708   	|      NO      	|               	|
-|        	|           	|              	|               	|
-|        	|           	|              	|               	|
+| Corpus 	| Sentences 	| PreTokenised 	| CorefMentions 	| UsedMentions          |
+|--------	|----------:	|:------------:	|--------------:	|--------------:	|
+| Europarl     	|  1,952,708   	|      NO      	|               	|                       |
+| NewsCommentary|    242,673    |      NO      	|               	|                       |
+| TED      	|    198,290    |      NO       |               	|                       |
+| JRC-Acquis    |    719,080    |      NO     	|               	|                       |
+| EMEA      	|           	|      YES     	|               	|                       |
 
 ## Spanish-English
 
-| Corpus 	| Sentences 	| PreTokenised 	| CorefMentions 	|
-|--------	|----------:	|:------------:	|--------------:	|
-| Europarl     	|  1.998.680   	|      NO      	|               	|
-|        	|           	|              	|               	|
-|        	|           	|              	|               	|
+| Corpus 	| Sentences 	| PreTokenised 	| CorefMentions 	| UsedMentions          |
+|--------	|----------:	|:------------:	|--------------:	|--------------:	|
+| Europarl     	|  1,998,680   	|      NO      	|               	|                       |
+| NewsCommentary|    259,959    |      NO      	|               	|                       |
+| TED       	|    219,432    |      NO      	|               	|                       |
+| JRC-Acquis    |    805,451    |      NO      	|               	|                       |
+| EMEA       	|           	|      YES     	|               	|                       |
