@@ -63,7 +63,7 @@
 
 | Corpus 	| Documents    | Sentences | CorefMentions | UsedMentions  |PreTokenised  |
 |--------	|----------:   |----------:|:------------:|--------------:|--------------: |
-| Europarl     	|   3,873      | 1,998,680 |              |               |      NO      |
+| Europarl     	|   3,873      | 1,998,678 |              |               |      NO      |
 | NewsCommentary|   6,845      |   259,959 |      |       |      NO       |
 | TED      	|   1,795      |   219,393 |       |        |      NO       |  
 | JRC-Acquis    |  11,840      |   805,451 |              |               |      NO       |                        
