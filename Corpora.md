@@ -61,11 +61,11 @@
 
 ## Spanish-English
 
-| Corpus 	| Documents    | Sentences | CorefMentions | UsedMentions  |PreTokenised  |
-|--------	|----------:   |----------:|:------------:|--------------:|--------------: |
-| Europarl     	|   3,873      | 1,998,678 |              |               |      NO      |
-| NewsCommentary|   6,845      |   259,959 |      |       |      NO       |
-| TED      	|   1,795      |   219,393 |       |        |      NO       |  
-| JRC-Acquis    |  11,840      |   805,451 |              |               |      NO       |                        
-| EMEA      	|   3,786      |   870,403 |              |               |      YES     |
+| Corpus 	| Documents    | Sentences | CorefMentions | UsedMentions | AdditionalToks |PreTokenised  |
+|--------	|----------:   |----------:|:------------:|--------------:|---------------:|--------------: |
+| Europarl     	|   3,873      | 1,998,678 |  4,675,865   |   3,704,839   |  18,372,489    |      NO      |
+| NewsCommentary|   6,845      |   258,101 |              |               |               |      NO       |
+| TED      	|   1,795      |   219,393 |              |               |               |      NO       |  
+| JRC-Acquis    |  11,840      |   805,451 |              |               |               |      NO       |                        
+| EMEA      	|   3,786      |   870,403 |              |               |               |      YES     |
 
