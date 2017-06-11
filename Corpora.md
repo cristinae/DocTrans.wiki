@@ -3,6 +3,7 @@
 * Documents with less than 5 sentences are not considered (this was important for Europarl)
 * Normalisation done with a modified version of Moses' normalize-punctuation.perl
 * Coreference annotation in English with Stanford tool (therefore tokenisation)
+* Topic modelling with Mallet (on coreference pre-processed corpus)
 * Tokenisation for German with moses tool
 * Truecaser trained with WP+EP for German, annotated corpus+WP for English
 
@@ -47,6 +48,23 @@
       cut -f1 docCorpus.coref.50.shuffed.validation > docCorpus.coref.50.shuffed.val.en
       cut -f1 docCorpus.coref.50.shuffed.test > docCorpus.coref.50.shuffed.test.en
       cut -f2 docCorpus.coref.50.shuffed.test > docCorpus.coref.50.shuffed.test.de
+
+#### Topic modeling
+
+We need it compatible with the coreference one for comparison reasons, i.e., validation and internal test sets should be equal.
+
+      paste all.tc.de all.Topic7.en all.Topic100.en all.coref.en > all.3components.ende
+      sort all.3components.ende | uniq > all.3components.uniq.ende
+      all.3components.uniq.clean.ende: top-k removed
+
+      paste all.clean.randomrank all.3components.uniq.clean.ende > all.3components.uniq.clean2sort.ende
+      sort -n -k1 all.3components.uniq.clean2sort.ende > all.3components.uniq.sorted.ende
+
+      wc -l all*
+         3953766 all.3components.ende
+         3234472 all.3components.uniq.clean.ende
+         3234542 all.3components.uniq.ende
+         3234472 all.3components.uniq.sorted.ende
 
 ### Corpus Statistics
 
