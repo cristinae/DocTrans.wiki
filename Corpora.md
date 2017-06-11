@@ -60,10 +60,14 @@ We need it compatible with the coreference one for comparison reasons, i.e., val
       paste all.clean.randomrank all.3components.uniq.clean.ende > all.3components.uniq.clean2sort.ende
       sort -n -k1 all.3components.uniq.clean2sort.ende > all.3components.uniq.sorted.ende
 
+      perl ~/soft/mosesdecoder/scripts/training/clean-corpus-n.perl all.coref.sorted.tc en de all.coref.sorted.tc.60 1 60
+      (for i in `cat llista.clean60` ; do sed -n ${i}p  all.tags.topic7.sorted.en;  done;) > all.tags.topic7.sorted.60.en
+      (for i in `cat llista.clean60` ; do sed -n ${i}p  all.sorted.tc.en;  done;) > all.sorted.tc.60.en
+
       wc -l all*
          3953766 all.3components.ende
-         3234472 all.3components.uniq.clean.ende
          3234542 all.3components.uniq.ende
+         3234472 all.3components.uniq.clean.ende
          3234472 all.3components.uniq.sorted.ende
 
 ### Corpus Statistics
