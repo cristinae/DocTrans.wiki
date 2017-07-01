@@ -18,46 +18,8 @@
 | JRC-Acquis    |  11,889      |    719,080| 1,046,329    |   638,851     |  2,087,196    |   NO       |                        
 | EMEA      	|   1,910      |    842,962|   335,594    |   193,572     |    563,059    |   YES     |
 
-### Corpus preparation -> NOT USED ANYMORE
 
-      cat *tc.de > docCorpus.coref.de
-      wc  docCorpus.coref.*
-          3,953,766   88,236,465  582,765,239 docCorpus.coref.de
-          3,953,766  115,227,200  730,463,262 docCorpus.coref.en
-
-      clean-corpus-n.perl docCorpus.coref en de docCorpus.coref.50 1 50
-      Input sentences: 3,953,766  Output sentences:  3,339,672
-
-      paste docCorpus.coref.50.en docCorpus.coref.50.de > docCorpus.coref.50.both
-      uniq docCorpus.coref.50.both > docCorpus.coref.50.uniq.both
-      shuf docCorpus.coref.50.uniq.both > docCorpus.coref.50.shuffed.both
-
-      head -n -4000 docCorpus.coref.50.shuffed.both > docCorpus.coref.50.shuffed.training
-      tail -n 4000 docCorpus.coref.50.shuffed.both > docCorpus.coref.50.shuffed.sets
-      head -n 2000 docCorpus.coref.50.shuffed.sets > docCorpus.coref.50.shuffed.validation
-      tail -n 2000 docCorpus.coref.50.shuffed.sets > docCorpus.coref.50.shuffed.test
-
-      wc docCorpus.coref.50.shuffed.*
-          3,333,244  129,499,261  815,833,286    docCorpus.coref.50.shuffed.training
-              2,000       77,823      490,109    docCorpus.coref.50.shuffed.validation
-              2,000       76,446      482,249    docCorpus.coref.50.shuffed.test
-
-      cut -f1 docCorpus.coref.50.shuffed.training > docCorpus.coref.50.shuffed.en 
-      cut -f2 docCorpus.coref.50.shuffed.training > docCorpus.coref.50.shuffed.de
-      cut -f2 docCorpus.coref.50.shuffed.validation > docCorpus.coref.50.shuffed.val.de
-      cut -f1 docCorpus.coref.50.shuffed.validation > docCorpus.coref.50.shuffed.val.en
-      cut -f1 docCorpus.coref.50.shuffed.test > docCorpus.coref.50.shuffed.test.en
-      cut -f2 docCorpus.coref.50.shuffed.test > docCorpus.coref.50.shuffed.test.de
-
-      wc docCorpus.coref.50.shuffed*.??
-        3,333,244  58,735,652 387,801,804     docCorpus.coref.50.shuffed.de
-        3,333,244  70,763,609 428,031,482     docCorpus.coref.50.shuffed.en
-            2,000      34,538     228,688     docCorpus.coref.50.shuffed.test.de
-            2,000      41,908     253,561     docCorpus.coref.50.shuffed.test.en
-            2,000      35,208     232,726     docCorpus.coref.50.shuffed.val.de
-            2,000      42,615     257,383     docCorpus.coref.50.shuffed.val.en
-
-#### Topic modeling included
+### Topic modeling included
 
 We need the corpus to be compatible with the coreference one for comparison reasons, i.e., validation and internal test sets should be equal.
 
@@ -65,7 +27,7 @@ We need the corpus to be compatible with the coreference one for comparison reas
       sort all.3components.ende | uniq > all.3components.uniq.ende
       all.3components.uniq.clean.ende: top-k removed
 
-      seq 1 3234472 > all.clean
+      seq 1 3221779 > all.clean
       shuf all.clean > all.clean.randomrank
       paste all.clean.randomrank all.3components.uniq.clean.ende > all.3components.uniq.clean2sort.ende
       sort -n -k1 all.3components.uniq.clean2sort.ende > all.3components.uniq.sorted.ende
@@ -75,6 +37,16 @@ We need the corpus to be compatible with the coreference one for comparison reas
          3.234.542 all.3components.uniq.ende
          3.234.472 all.3components.uniq.clean.ende
          3.234.472 all.3components.uniq.sorted.ende
+
+With only coreference chains, there are less uniq elements
+
+      wc -l all*
+         3.953.766 all.3components.ende
+         3.221.935 all.3components.uniq.ende
+         3.221.779 all.3components.uniq.clean.ende
+         3.221.779 all.3components.uniq.sorted.ende
+
+
 
       perl ~/soft/mosesdecoder/scripts/training/clean-corpus-n.perl all.coref.sorted.tc en de all.coref.sorted.tc.60 1 60
       perl CalaixDeSastre/utils/extractLines.perl llista.clean60 all.tags.topic100.sorted.en > all.tags.topic100.sorted.60.en
