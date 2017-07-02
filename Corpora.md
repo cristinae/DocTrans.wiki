@@ -46,7 +46,7 @@ With only coreference chains, there are less uniq elements
          3.221.779 all.3components.uniq.clean.ende
          3.221.779 all.3components.uniq.sorted.ende
 
-
+Sentences < 60 tokens for coref method 1 (all):
 
       perl ~/soft/mosesdecoder/scripts/training/clean-corpus-n.perl all.coref.sorted.tc en de all.coref.sorted.tc.60 1 60
       perl CalaixDeSastre/utils/extractLines.perl llista.clean60 all.tags.topic100.sorted.en > all.tags.topic100.sorted.60.en
@@ -55,6 +55,15 @@ With only coreference chains, there are less uniq elements
 
       wc -l all.sorted.tc.60.both
          2.855.536 all.sorted.tc.60.both
+
+And for coref method 2 (only heads):
+
+      wc -l *60*
+        3.010.612 all.coref.sorted.tc.60.de
+        3.010.612 all.coref.sorted.tc.60.en
+        3.010.612 all.Topic100.sorted.tc.60.en
+
+Subsets
 
       head -n -10000 all.sorted.tc.60.both > training.en-de.sorted.tc.60.both
       tail -n 10000 all.sorted.tc.60.both > sets.en-de.sorted.tc.60.both
