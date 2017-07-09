@@ -112,3 +112,58 @@ Subsets
 | JRC-Acquis    |  11,840      |   805,451 |  1,049,983   |     643,423   |   2,152,401    |      NO       |                        
 | EMEA      	|   1,893      |   870,403 |    352,051   |     203,641   |     662,774    |      YES     |
 | total         |  26,246
+
+
+### Topic modeling included
+
+Building the corpus
+
+      paste all.en-es.tc.es all.tagsTopic7.en all.tagsTopic100.en all.en-es.coref.tc.en > all.3components.enes 
+      sort all.3components.enes | uniq > all.3components.uniq.enes
+      all.3components.uniq.clean.enes: top-k removed
+
+      seq 1 3278938 > all.clean
+      shuf all.clean > all.clean.randomrank
+      paste all.clean.randomrank all.3components.uniq.clean.enes > all.3components.uniq.clean2sort.enes
+      sort -n -k1 all.3components.uniq.clean2sort.enes > all.3components.uniq.sorted.enes
+
+      wc -l all.3*
+         4,152,026 all.3components.enes
+         3,279,269 all.3components.uniq.enes
+         3,278,938 all.3components.uniq.clean.enes
+         3,278,939 all.3components.uniq.sorted.enes
+
+      perl ~/soft/mosesdecoder/scripts/training/clean-corpus-n.perl all.coref.sorted en es all.coref.sorted.tc.60 1 60
+      Input sentences: 3278938  Output sentences:  3017896
+
+      paste all.coref.sorted.tc.60.es all.coref.sorted.tc.60.en all.Topic100.sorted.60.en all.Topic7.sorted.60.en > all.sorted.tc.60.both
+
+Subsets
+
+      head -n -10000 all.sorted.tc.60.both > training.en-es.sorted.tc.60.both
+      tail -n 10000 all.sorted.tc.60.both > sets.en-es.sorted.tc.60.both
+      head -n -2000 sets.en-es.sorted.tc.60.both > validation.en-es.sorted.tc.60.both
+      tail -n 2000 sets.en-es.sorted.tc.60.both > test.en-es.sorted.tc.60.both
+   
+      wc -l *both
+         3,017,896 all.sorted.tc.60.both
+         3,007,896 training.en-es.sorted.tc.60.both
+            10,000 sets.en-es.sorted.tc.60.both
+             8,000 validation.en-es.sorted.tc.60.both
+             2,000 test.en-es.sorted.tc.60.both
+
+      
+      cut -f1 training.en-es.sorted.tc.60.both > docCorpus.en-es.60.coref.de
+      cut -f2 training.en-es.sorted.tc.60.both > docCorpus.en-es.60.coref.en
+      cut -f3 training.en-es.sorted.tc.60.both > docCorpus.en-es.60.t100tag.en
+      cut -f4 training.en-es.sorted.tc.60.both > docCorpus.en-es.60.t7tag.en
+
+      cut -f1 validation.en-es.sorted.tc.60.both > docCorpus.en-es.60.coref.val.de
+      cut -f2 validation.en-es.sorted.tc.60.both > docCorpus.en-es.60.coref.val.en
+      cut -f3 validation.en-es.sorted.tc.60.both > docCorpus.en-es.60.t100tag.val.en
+      cut -f4 validation.en-es.sorted.tc.60.both > docCorpus.en-es.60.t7tag.val.en
+
+      cut -f1 test.en-es.sorted.tc.60.both > docCorpus.en-es.60.coref.test.de
+      cut -f2 test.en-es.sorted.tc.60.both > docCorpus.en-es.60.coref.test.en
+      cut -f3 test.en-es.sorted.tc.60.both > docCorpus.en-es.60.t100tag.test.en
+      cut -f4 test.en-es.sorted.tc.60.both > docCorpus.en-es.60.t7tag.test.en
