@@ -104,13 +104,13 @@ Subsets
 
 ## Spanish-English
 
-| Corpus 	| Documents    | Sentences | CorefMentions | UsedMentions | AdditionalToks |PreTokenised  |
-|--------	|----------:   |----------:|-------------:|--------------:|---------------:|--------------: |
+| Corpus 	| Documents    | Sentences | CorefMentions | UsedMentions |PreTokenised  |
+|--------	|----------:   |----------:|-------------:|--------------:|--------------: |
 | Europarl     	|   3,873      | 1,998,678 |  4,675,865   |  1,148,313   |        NO      |
 | NewsCommentary|   6,845      |   258,101 |    429,156   |    140,449   |        NO       |
 | TED      	|   1,795      |   219,393 |    451,724   |    114,826   |        NO       |  
 | JRC-Acquis    |  11,840      |   805,451 |  1,049,983   |    347,293   |        NO       |                        
-| EMEA      	|   1,893      |   870,403 |    352,051   |        |          YES     |
+| EMEA      	|   1,893      |   870,403 |    352,051   |    110,854   |          YES     |
 | total         |  26,246      |            |             |   1,861,735
 
 
