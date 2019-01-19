@@ -20,9 +20,20 @@
 
 #### Second system
 
-* Pronoum "I" is not enriched with the coreference info
+* Pronoun "I" is not enriched with the coreference info
 
 * Only the head of a chain is added to a mention
+
+
+#### Third system
+
+* Pronoun "I" is not enriched with the coreference info
+
+* We enrich pronominal mentions with the head of the chain
+
+* We enrich nominal mentions with the gender of the head (NOMINAL, PROPER, LIST)
+
+* The head itself is enriched with she/he/it/they depending on its gender and animacy
 
 
 
